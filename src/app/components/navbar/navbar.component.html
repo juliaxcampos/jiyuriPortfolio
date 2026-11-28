@@ -1,0 +1,71 @@
+<header class="sticky top-0 z-50 bg-white shadow">
+  <nav class="mx-auto flex items-center justify-between px-6 py-4">
+    <div class="flex items-center gap-2">
+      <img
+        src="assets/images/heart_logo.svg"
+        alt="Coração"
+        class="heart-logo bounce-move"
+      />
+      <a routerLink="/" class="text-xl font-bold text-slate-900">Yuriji K</a>
+    </div>
+
+    <!-- Links no desktop -->
+    <ul class="hidden gap-6 text-slate-600 md:flex">
+      @for (link of links; track link.rota) {
+        <li>
+          <a
+            [routerLink]="link.rota"
+            routerLinkActive="text-blue-600 font-semibold"
+            [routerLinkActiveOptions]="{ exact: link.rota === '/' }"
+            class="hover:text-blue-600"
+          >
+            {{ link.rotulo }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Botão do menu no celular -->
+    <button
+      type="button"
+      class="md:hidden"
+      (click)="alternarMenu()"
+      [attr.aria-expanded]="menuAberto"
+      aria-label="Abrir menu"
+    >
+      <svg
+        class="h-6 w-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        @if (menuAberto) {
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        } @else {
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+        }
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Menu aberto no celular -->
+  @if (menuAberto) {
+    <ul
+      class="flex flex-col gap-4 border-t border-slate-200 px-6 py-4 text-slate-600 md:hidden"
+    >
+      @for (link of links; track link.rota) {
+        <li>
+          <a
+            [routerLink]="link.rota"
+            routerLinkActive="text-blue-600 font-semibold"
+            [routerLinkActiveOptions]="{ exact: link.rota === '/' }"
+            (click)="menuAberto = false"
+          >
+            {{ link.rotulo }}
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</header>

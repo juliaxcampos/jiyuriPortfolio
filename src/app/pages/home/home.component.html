@@ -1,0 +1,60 @@
+<main>
+  <section class="bg-slate-50 py-24 text-center art-section"></section>
+  <div class="group flex w-full overflow-hidden bg-blue-600 py-2 text-white">
+    @for (copia of [0, 1]; track copia) {
+      <div
+        class="flex shrink-0 animate-marquee items-center motion-reduce:animate-none group-hover:[animation-play-state:paused]"
+        [attr.aria-hidden]="copia === 1"
+      >
+        @for (r of repeticoes; track $index) {
+          <span
+            class="whitespace-nowrap px-4 text-sm font-semibold uppercase tracking-wide"
+          >
+            {{ texto }}
+          </span>
+          <span class="px-2" aria-hidden="true">•</span>
+        }
+      </div>
+    }
+  </div>
+  <section class="bg-slate-50 py-24 text-center art-section"></section>
+  <div class="group flex w-full overflow-hidden bg-blue-600 py-2 text-white">
+    @for (copia of [0, 1]; track copia) {
+      <div
+        class="flex shrink-0 animate-marquee items-center motion-reduce:animate-none group-hover:[animation-play-state:paused] [animation-direction:reverse]"
+        [attr.aria-hidden]="copia === 1"
+      >
+        @for (r of repeticoes; track $index) {
+          <span
+            class="whitespace-nowrap px-4 text-sm font-semibold uppercase tracking-wide"
+          >
+            {{ texto }}
+          </span>
+          <span class="px-2" aria-hidden="true">•</span>
+        }
+      </div>
+    }
+  </div>
+  <section class="bg-slate-50 py-24 text-center art-section"></section>
+  <div class="group flex w-full overflow-hidden bg-blue-600 py-2 text-white">
+    @for (copia of [0, 1]; track copia) {
+      <div
+        class="flex shrink-0 animate-marquee items-center motion-reduce:animate-none group-hover:[animation-play-state:paused]"
+        [attr.aria-hidden]="copia === 1"
+      >
+        @for (r of repeticoes; track $index) {
+          <span
+            class="whitespace-nowrap px-4 text-sm font-semibold uppercase tracking-wide"
+          >
+            {{ texto }}
+          </span>
+          <span class="px-2" aria-hidden="true">•</span>
+        }
+      </div>
+    }
+  </div>
+</main>
+
+<footer id="contato" class="bg-slate-900 py-10 text-center text-slate-300">
+  <p>© 2026 MeuProjeto. Todos os direitos reservados.</p>
+</footer>
